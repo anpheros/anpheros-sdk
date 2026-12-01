@@ -23,6 +23,7 @@ class Anpheros {
   })  : _http = httpClient ?? http.Client(),
         _rnd = Random() {
     patients = PatientsResource(this);
+    sandbox = SandboxResource(this);
     observations = ClinicalResource<dynamic>(this, 'observations');
     conditions = ClinicalResource<dynamic>(this, 'conditions');
     medications = ClinicalResource<dynamic>(this, 'medications');
@@ -49,6 +50,7 @@ class Anpheros {
   final Random _rnd;
 
   late final PatientsResource patients;
+  late final SandboxResource sandbox;
   late final ClinicalResource observations;
   late final ClinicalResource conditions;
   late final ClinicalResource medications;

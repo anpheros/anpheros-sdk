@@ -550,3 +550,20 @@ class LabsResource {
       _import(patientId, utf8.encode(jsonEncode({'items': items, if (defaultDate != null) 'date': defaultDate, if (origin != null) 'origin': origin})),
           'application/json', sourceSystem: sourceSystem);
 }
+
+
+/// Sandbox only: decide as a synthetic person on a CIBA request made with
+/// `<patient id>@sandbox.anpheros.com` (the approval simulator).
+class SandboxResource {
+  SandboxResource(this._c);
+  final Anpheros _c;
+
+  Future<List<Map<String, dynamic>>> accessRequests({String status = 'pending'}) async =>
+      List<Map<String, dynamic>>.from((await _c.request('GET', '/v1/sandbox/access-requests', query: {'status': status})).json['data'] as List);
+
+  Future<Map<String, dynamic>> approve(String authReqId, {int days = 30}) async =>
+      (await _c.request('POST', '/v1/sandbox/access-requests/approve', json: {'auth_req_id': authReqId, 'days': days})).json;
+
+  Future<Map<String, dynamic>> deny(String authReqId) async =>
+      (await _c.request('POST', '/v1/sandbox/access-requests/deny', json: {'auth_req_id': authReqId})).json;
+}

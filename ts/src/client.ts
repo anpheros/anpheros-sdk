@@ -106,6 +106,16 @@ export class Anpheros {
     return (await this.request<T>('POST', path, { json, headers, idempotent: true })).body;
   }
 
+  /** Sandbox only: decide as a synthetic person on a CIBA request made with `<patient id>@sandbox.anpheros.com`. */
+  readonly sandbox = {
+    accessRequests: async (status: 'pending' | 'all' = 'pending') =>
+      this.get<{ data: Record<string, unknown>[] }>('/v1/sandbox/access-requests', { status }),
+    approve: async (authReqId: string, days = 30) =>
+      (await this.request<Record<string, unknown>>('POST', '/v1/sandbox/access-requests/approve', { json: { auth_req_id: authReqId, days } })).body,
+    deny: async (authReqId: string) =>
+      (await this.request<Record<string, unknown>>('POST', '/v1/sandbox/access-requests/deny', { json: { auth_req_id: authReqId } })).body,
+  };
+
   readonly patients = {
     list: (q: { limit?: number; cursor?: string } = {}) => this.get<Page<Patient>>('/v1/patients', q),
     listAll: async function* (this: Anpheros, pageSize = 200): AsyncGenerator<Patient> {
