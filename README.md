@@ -109,6 +109,7 @@ Raw test results, published so they can be checked (test results, not certificat
 - [API reference (OpenAPI)](https://developers.anpheros.com/docs?utm_source=github&utm_medium=readme&utm_content=anpheros-sdk)
 - [For AI assistants](https://developers.anpheros.com/llms.txt)
 - [Anpheros](https://anpheros.com/?utm_source=github&utm_medium=readme&utm_content=anpheros-sdk)
+- [Anpheros on LinkedIn](https://www.linkedin.com/company/anpheros)
 
 ## Issues and security
 
